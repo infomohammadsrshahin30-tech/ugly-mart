@@ -1,64 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0757b8">
-<title>Ugly Mart | অনলাইন শপ</title>
+<title>Ugly Mart — অনলাইন শপ</title>
 <style>
-:root{--blue:#0757b8;--deep:#063b80;--pale:#eaf3ff;--ink:#14243a;--muted:#64748b;--line:#dce7f4}
-*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #1232}.wrap{max-width:1100px;margin:auto;padding:14px 18px}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:-1px}.logo span{color:#16314f}
-button{font:inherit;cursor:pointer}.cartbtn,.primary{border:0;background:var(--blue);color:#fff;border-radius:999px;padding:11px 17px;font-weight:750}
-.hero{background:linear-gradient(125deg,#06418e,#0b72d5);color:white;padding:42px 18px}.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
-.pill{display:inline-block;background:#dcecff;color:#06418e;border-radius:30px;padding:7px 13px;font-weight:800;font-size:13px}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.18;margin:16px 0}.hero p{font-size:18px;line-height:1.7;color:#e8f2ff}.hero-art{background:#ffffff20;border:1px solid #ffffff55;border-radius:24px;padding:24px;text-align:center;font-size:64px}
-main{max-width:1100px;margin:24px auto;padding:0 18px}.tools{display:grid;grid-template-columns:1fr 210px;gap:10px;margin-bottom:16px}
-input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;min-width:0;color:var(--ink)}
-.categories{display:flex;gap:9px;overflow:auto;padding:4px 0 16px}.cat{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 15px;font-weight:700;color:var(--ink)}.cat.active{background:var(--blue);color:white;border-color:var(--blue)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}h2{font-size:25px;margin:0}.muted{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #1231}
-.pic{height:135px;background:var(--pale);display:grid;place-items:center;font-size:55px}.info{padding:13px}.info h3{font-size:17px;margin:0 0 5px}.price{font-weight:850;color:var(--blue);margin:9px 0}.add{width:100%;border:0;border-radius:10px;background:var(--pale);color:var(--deep);font-weight:800;padding:10px}
-.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin:24px 0}.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.primary{border-radius:10px;width:100%;margin-top:12px;padding:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}
-footer{background:#e8f1fc;margin-top:35px;padding:25px 18px;text-align:center;color:#35516f}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr}.hero-art{font-size:48px;padding:14px}.tools{grid-template-columns:1fr}}
-@media(max-width:420px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.pic{height:115px}}
+:root{--blue:#1261c9;--dark:#12345a;--pale:#eef6ff;--line:#d8e6f7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f5f9ff;color:#17324f;line-height:1.55}
+header{background:linear-gradient(120deg,#0754b8,#2784ed);color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0}
+main{max-width:900px;margin:18px auto;padding:0 12px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 16px #12345a0c}
+h2{font-size:21px;color:var(--dark);margin:0 0 12px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.product{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+.product .emoji{font-size:32px}.product h3{font-size:16px;margin:4px 0}.price{font-weight:bold;color:var(--blue)}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 13px;font-size:15px;cursor:pointer}
+button.secondary{background:#e8f2ff;color:#1257ad}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9d9ec;border-radius:9px;font-size:15px;background:white;color:#17324f}
+label{display:block;font-weight:600;margin:10px 0 5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf2f8}
+.small{font-size:13px;color:#536b84}.notice{background:#fff8e8;border:1px solid #f3dfad;padding:11px;border-radius:10px;font-size:14px}
+.total{font-size:20px;font-weight:bold;color:var(--blue);margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:#61758b;padding:18px;font-size:13px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header h1{font-size:26px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">UGLY <span>MART</span></div><button class="cartbtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 কার্ট (<span id="count">0</span>)</button></div></header>
-<section class="hero"><div class="hero-inner"><div><span class="pill">আপনার প্রতিদিনের কেনাকাটার ঠিকানা</span><h1>প্রতিদিনের কেনাকাটা,<br>এক জায়গায়।</h1><p>খাবার, ফলমূল, পোশাক, স্যানিটারি ও প্রয়োজনীয় পণ্য—সহজে বেছে নিন, অর্ডার পাঠান WhatsApp-এ।</p><button class="cartbtn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন ↓</button></div><div class="hero-art">🛍️ 🍎 👕 🧴</div></div></section>
+<header><h1>🛍️ Ugly Mart</h1><p>আপনার প্রয়োজনীয় পণ্য, এক জায়গায়</p></header>
 <main>
-<div class="tools"><input id="search" placeholder="পণ্য খুঁজুন..." oninput="render()"><select id="sort" onchange="render()"><option value="default">সাজান: ডিফল্ট</option><option value="low">দাম: কম থেকে বেশি</option><option value="high">দাম: বেশি থেকে কম</option></select></div>
-<div class="categories" id="categories"></div>
-<section id="products"><div class="sectionhead"><div><h2>আমাদের পণ্য</h2><span class="muted">পণ্য বাছাই করে কার্টে যোগ করুন</span></div><span class="muted" id="total"></span></div><div class="grid" id="grid"></div></section>
-<section class="panel" id="cart"><div class="sectionhead"><h2>আপনার শপিং কার্ট</h2><span class="muted">অর্ডারের তালিকা</span></div><div id="cartItems" class="muted">আপনার কার্ট খালি।</div><h3 id="sum">মোট: ৳০</h3>
-<h3>অর্ডারের তথ্য</h3><p class="muted">WhatsApp-এ অর্ডার পাঠানোর আগে তথ্যগুলো পূরণ করুন।</p>
-<div class="formgrid"><input id="customerName" placeholder="আপনার নাম *" autocomplete="name"><input id="customerPhone" placeholder="মোবাইল নম্বর *" inputmode="tel" autocomplete="tel"><textarea class="full" id="customerAddress" rows="3" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা *" autocomplete="street-address"></textarea><textarea class="full" id="customerNote" rows="2" placeholder="অতিরিক্ত নির্দেশনা (ঐচ্ছিক)"></textarea></div>
-<button class="primary" onclick="checkout()">WhatsApp-এ অর্ডার করুন</button></section>
-<section class="panel"><h2>আমাদের সম্পর্কে</h2><p>Ugly Mart-এ খাবার, ফলমূল, পোশাক, স্যানিটারি ও দৈনন্দিন প্রয়োজনীয় পণ্য এক জায়গায় খুঁজে নিন। আপনার কেনাকাটাকে সহজ করাই আমাদের লক্ষ্য।</p><p><b>যোগাযোগ:</b> 01329491543</p></section>
-</main><footer>© <span id="year"></span> UGLY MART · আপনার প্রতিদিনের কেনাকাটার ঠিকানা</footer>
+<section class="panel">
+<h2>পণ্য বাছাই করুন</h2>
+<div class="products" id="products"></div>
+</section>
+<section class="panel">
+<h2>🧺 আপনার কার্ট</h2>
+<div id="cart"><p class="small">এখনো কোনো পণ্য যোগ করা হয়নি।</p></div>
+<div class="total" id="total">মোট: ৳০</div>
+<div class="small">ডেলিভারি চার্জ অর্ডার নিশ্চিত করার আগে জানানো হবে।</div>
+</section>
+<section class="panel">
+<h2>📦 অর্ডারের তথ্য</h2>
+<form id="orderForm">
+<label for="customer">আপনার নাম</label><input id="customer" required maxlength="70" placeholder="নাম লিখুন">
+<div class="grid">
+<div><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" required maxlength="20" placeholder="01XXXXXXXXX"></div>
+<div><label for="district">জেলা</label><input id="district" required maxlength="60" placeholder="আপনার জেলা"></div>
+</div>
+<label for="area">উপজেলা / থানা</label><input id="area" required maxlength="70" placeholder="উপজেলা বা থানা">
+<label for="address">সম্পূর্ণ ডেলিভারি ঠিকানা</label><textarea id="address" required rows="3" maxlength="300" placeholder="এলাকা, রাস্তা, বাড়ি/ফ্ল্যাট ইত্যাদি"></textarea>
+<label for="payment">পেমেন্ট পদ্ধতি</label>
+<select id="payment" required>
+<option value="">পদ্ধতি নির্বাচন করুন</option>
+<option value="Cash on Delivery (পণ্য হাতে পেয়ে টাকা)">ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা)</option>
+<option value="bKash (ম্যানুয়াল যাচাই)">bKash (ম্যানুয়াল যাচাই)</option>
+<option value="Nagad (ম্যানুয়াল যাচাই)">Nagad (ম্যানুয়াল যাচাই)</option>
+</select>
+<div id="mobilePay" class="notice" style="display:none;margin-top:10px">
+<b>bKash / Nagad:</b> নম্বর: <b>01329491543</b><br>
+অর্ডার পাঠানোর পর দোকানের দায়িত্বপ্রাপ্ত ব্যক্তি/অভিভাবকের সঙ্গে পেমেন্টের পরিমাণ ও পদ্ধতি নিশ্চিত করুন। পেমেন্ট যাচাই ম্যানুয়ালি হবে। কখনো PIN বা OTP দেবেন না।
+</div>
+<label for="note">অতিরিক্ত নোট (ঐচ্ছিক)</label><textarea id="note" rows="2" maxlength="250" placeholder="পণ্যের রং/সাইজ বা অন্য নির্দেশনা"></textarea>
+<div class="notice" style="margin:12px 0">বাংলাদেশের বিভিন্ন স্থানে ডেলিভারির অনুরোধ নেওয়া যাবে। আপনার ঠিকানায় ডেলিভারি সম্ভব কি না এবং চার্জ কত—অর্ডার নিশ্চিত করার আগে WhatsApp-এ জানানো হবে।</div>
+<button type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+</form>
+</section>
+</main>
+<footer>Ugly Mart · অর্ডার WhatsApp-এর মাধ্যমে পাঠানো হবে</footer>
 <script>
-const whatsapp="8801329491543";
-const categories=["সব পণ্য","খাবার ও মুদি","পোশাক","স্যানিটারি পণ্য","ফলমূল"];
-// নিচের পণ্যগুলো নমুনা। আসল পণ্যের নাম, দাম ও ছবি পরে বসাবেন।
-const products=[
-{id:1,name:"চাল (নমুনা)",cat:"খাবার ও মুদি",price:70,unit:"প্রতি কেজি",emoji:"🍚"},
-{id:2,name:"ডাল (নমুনা)",cat:"খাবার ও মুদি",price:120,unit:"প্রতি কেজি",emoji:"🫘"},
-{id:3,name:"টি-শার্ট (নমুনা)",cat:"পোশাক",price:350,unit:"প্রতি পিস",emoji:"👕"},
-{id:4,name:"শার্ট (নমুনা)",cat:"পোশাক",price:650,unit:"প্রতি পিস",emoji:"👔"},
-{id:5,name:"সাবান (নমুনা)",cat:"স্যানিটারি পণ্য",price:45,unit:"প্রতি পিস",emoji:"🧼"},
-{id:6,name:"টিস্যু (নমুনা)",cat:"স্যানিটারি পণ্য",price:60,unit:"প্রতি প্যাক",emoji:"🧻"},
-{id:7,name:"আপেল (নমুনা)",cat:"ফলমূল",price:280,unit:"প্রতি কেজি",emoji:"🍎"},
-{id:8,name:"কলা (নমুনা)",cat:"ফলমূল",price:80,unit:"প্রতি ডজন",emoji:"🍌"}
+const items=[
+ {id:1,name:"চাল (১ কেজি)",price:75,emoji:"🍚"},
+ {id:2,name:"আপেল (১ কেজি)",price:220,emoji:"🍎"},
+ {id:3,name:"টি-শার্ট",price:350,emoji:"👕"},
+ {id:4,name:"স্যানিটারি পণ্য",price:120,emoji:"🧴"},
+ {id:5,name:"ডাল (১ কেজি)",price:130,emoji:"🫘"},
+ {id:6,name:"ফল মিক্স",price:180,emoji:"🍊"}
 ];
-let active="সব পণ্য",cart={};const money=n=>"৳"+Number(n).toLocaleString("bn-BD");
-function drawCats(){document.getElementById("categories").innerHTML=categories.map(c=>`<button class="cat ${active===c?'active':''}" onclick="active=${JSON.stringify(c)};drawCats();render()">${c}</button>`).join("")}
-function render(){let q=document.getElementById("search").value.trim().toLowerCase();let list=products.filter(p=>(active==="সব পণ্য"||p.cat===active)&&p.name.toLowerCase().includes(q));let s=document.getElementById("sort").value;if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("total").textContent=list.length+"টি পণ্য";document.getElementById("grid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="muted">${p.cat}</div><div class="price">${money(p.price)} <span class="muted">${p.unit}</span></div><button class="add" onclick="add(${p.id})">কার্টে যোগ করুন +</button></div></article>`).join(""):"<p>কোনো পণ্য পাওয়া যায়নি।</p>"}
-function add(id){cart[id]=(cart[id]||0)+1;drawCart()}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];drawCart()}
-function drawCart(){let ids=Object.keys(cart),count=ids.reduce((s,id)=>s+cart[id],0),sum=ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0);document.getElementById("count").textContent=count;document.getElementById("sum").textContent="মোট: "+money(sum);document.getElementById("cartItems").innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id==id);return `<div class="cartline"><span>${p.name}<br><small>${money(p.price)} × ${cart[id]}</small></span><span><button onclick="change(${id},-1)">−</button> ${cart[id]} <button onclick="change(${id},1)">+</button></span></div>`}).join(""):"আপনার কার্ট খালি।"}
-function checkout(){let ids=Object.keys(cart);if(!ids.length){alert("প্রথমে কার্টে পণ্য যোগ করুন।");return}let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),note=document.getElementById("customerNote").value.trim();if(!name||!phone||!address){alert("নাম, মোবাইল নম্বর ও ঠিকানা পূরণ করুন।");return}let lines=ids.map(id=>{let p=products.find(x=>x.id==id);return `${p.name} — ${cart[id]} × ${p.unit} — ${money(p.price*cart[id])}`});let total=ids.reduce((s,id)=>s+products.find(p=>p.id==id).price*cart[id],0);let msg="আসসালামু আলাইকুম, Ugly Mart থেকে অর্ডার করতে চাই:\n\n"+lines.join("\n")+"\n\nমোট: "+money(total)+"\n\nনাম: "+name+"\nমোবাইল: "+phone+"\nঠিকানা: "+address+(note?"\nনির্দেশনা: "+note:"");window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(msg),"_blank")}
-document.getElementById("year").textContent=new Date().getFullYear();drawCats();render();drawCart();
-</script></body></html>
+const cart={};
+const products=document.getElementById('products');
+const cartBox=document.getElementById('cart');
+const totalBox=document.getElementById('total');
+function money(n){return '৳'+n.toLocaleString('bn-BD')}
+items.forEach(p=>{
+ const el=document.createElement('div');el.className='product';
+ el.innerHTML=`<div class="emoji">${p.emoji}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><button type="button" style="margin-top:9px" data-id="${p.id}">কার্টে যোগ করুন</button>`;
+ products.appendChild(el);
+});
+products.addEventListener('click',e=>{
+ const id=Number(e.target.dataset.id);if(!id)return;
+ cart[id]=(cart[id]||0)+1;renderCart();
+});
+function renderCart(){
+ const chosen=items.filter(p=>cart[p.id]);
+ if(!chosen.length){cartBox.innerHTML='<p class="small">এখনো কোনো পণ্য যোগ করা হয়নি।</p>';totalBox.textContent='মোট: ৳০';return;}
+ cartBox.innerHTML='';
+ chosen.forEach(p=>{
+  const row=document.createElement('div');row.className='cartrow';
+  const left=document.createElement('span');left.textContent=`${p.name} × ${cart[p.id]}`;
+  const right=document.createElement('span');right.textContent=money(p.price*cart[p.id]);
+  const controls=document.createElement('span');controls.className='actions';
+  const minus=document.createElement('button');minus.type='button';minus.className='secondary';minus.textContent='−';minus.onclick=()=>{cart[p.id]--;if(cart[p.id]<=0)delete cart[p.id];renderCart();};
+  const plus=document.createElement('button');plus.type='button';plus.className='secondary';plus.textContent='+';plus.onclick=()=>{cart[p.id]++;renderCart();};
+  controls.append(minus,plus);row.append(left,right,controls);cartBox.appendChild(row);
+ });
+ const total=chosen.reduce((s,p)=>s+p.price*cart[p.id],0);totalBox.textContent='মোট: '+money(total);
+}
+document.getElementById('payment').addEventListener('change',e=>{
+ document.getElementById('mobilePay').style.display=/bKash|Nagad/.test(e.target.value)?'block':'none';
+});
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const chosen=items.filter(p=>cart[p.id]);
+ if(!chosen.length){alert('আগে কার্টে অন্তত একটি পণ্য যোগ করুন।');return;}
+ const total=chosen.reduce((s,p)=>s+p.price*cart[p.id],0);
+ const val=id=>document.getElementById(id).value.trim();
+ const lines=[
+  '🛍️ Ugly Mart অর্ডার',
+  'নাম: '+val('customer'),'মোবাইল: '+val('phone'),
+  'জেলা: '+val('district'),'উপজেলা/থানা: '+val('area'),
+  'ঠিকানা: '+val('address'),'',
+  'পণ্য:'
+ ];
+ chosen.forEach(p=>lines.push(`- ${p.name} × ${cart[p.id]} = ${money(p.price*cart[p.id])}`));
+ lines.push('পণ্যের মোট: '+money(total));
+ lines.push('ডেলিভারি চার্জ: পরে নিশ্চিত হবে');
+ lines.push('পেমেন্ট: '+val('payment'));
+ if(val('note'))lines.push('নোট: '+val('note'));
+ lines.push('দয়া করে ডেলিভারি ও চার্জ নিশ্চিত করুন।');
+ const url='https://wa.me/8801329491543?text='+encodeURIComponent(lines.join('\n'));
+ window.open(url,'_blank','noopener');
+});
+</script>
+</body>
+</html>
